@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Auto-generated runtime token secret
+server/data/.secret
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
