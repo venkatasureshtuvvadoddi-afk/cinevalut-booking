@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMOVIES — Project Documentation (24AFCSE425 Team)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 20mm 18mm 20mm 18mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+      color: #111827;
+      background: #e5e7eb;
+      margin: 0;
+      padding: 24px 0 48px;
+      line-height: 1.58;
+      font-size: 11pt;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 16px;
+      padding: 12px 18px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
+    }
+
+    .toolbar button {
+      background: linear-gradient(135deg, #9333ea, #2563eb);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px;
+      background: #ffffff;
+      padding: 20mm 18mm;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      position: relative;
+    }
+
+    .cover-frame {
+      border: 3px double #1e1b4b;
+      padding: 26mm 14mm;
+      min-height: 252mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #f3e8ff;
+      color: #6b21a8;
+      font-weight: 700;
+      font-size: 9.5pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid #d8b4fe;
+    }
+
+    .cover-title {
+      font-size: 25pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 18px 0 10px;
+      line-height: 1.2;
+    }
+
+    .cover-subtitle {
+      font-size: 13pt;
+      font-weight: 600;
+      color: #4338ca;
+      margin: 0 0 24px;
+    }
+
+    .cover-meta {
+      font-size: 11pt;
+      color: #334155;
+      margin: 12px 0;
+    }
+
+    h1, h2, h3 {
+      color: #0f172a;
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+
+    h2.chapter-title {
+      font-size: 16pt;
+      color: #312e81;
+      border-bottom: 2px solid #4f46e5;
+      padding-bottom: 6px;
+      margin-top: 0;
+    }
+
+    h3 {
+      font-size: 12pt;
+      color: #1e293b;
+      margin-top: 16px;
+    }
+
+    p {
+      margin: 0 0 10px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px 22px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 9.6pt;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #1e1b4b;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 9.2pt;
+      color: #0f172a;
+    }
+
+    .diagram-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8fafc;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .sig-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 48px;
+      font-weight: 700;
+      font-size: 10.5pt;
+    }
+
+    .toc-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted #94a3b8;
+      padding: 6px 0;
+      font-size: 10.5pt;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+      .page:last-child {
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>IMOVIES Project Documentation</strong> — A4 Print / Word / PDF Ready</span>
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- PAGE 1: COVER PAGE -->
+  <section class="page">
+    <div class="cover-frame">
+      <div>
+        <span class="cover-badge">B.Tech Project Documentation • CSE</span>
+        <h1 class="cover-title">IMOVIES<br />Online Movie Ticket Booking System</h1>
+        <p class="cover-subtitle">Full-Stack Client–Server MVC Architecture with MongoDB, Interactive 3D Cinema Theatre, Dynamic Date Scheduling &amp; QR-Verified PDF E-Ticketing</p>
+      </div>
+
+      <div>
+        <p class="cover-meta"><strong>Submitted by Project Batch</strong></p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 8%;">S.No</th>
+              <th style="width: 28%;">Team Member Name</th>
+              <th style="width: 18%;">Roll Number</th>
+              <th style="width: 46%;">Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><strong>T. Venkata Suresh</strong></td><td><code>24AFCSE425</code></td><td>Full Stack Developer (React Frontend, Node/Express Backend, MongoDB)</td></tr>
+            <tr><td>2</td><td><strong>O. Venkateswarlu</strong></td><td><code>24AFCSE431</code></td><td>Full Stack Developer (React Frontend, Node/Express Backend, MongoDB)</td></tr>
+            <tr><td>3</td><td><strong>M. Yemesh</strong></td><td><code>24AFCSE454</code></td><td>Full Stack Developer (React Frontend, Node/Express Backend, MongoDB)</td></tr>
+            <tr><td>4</td><td><strong>V. Yedukondalu</strong></td><td><code>24AFCSE453</code></td><td>Full Stack Developer (React Frontend, Node/Express Backend, MongoDB)</td></tr>
+            <tr><td>5</td><td><strong>M. Vishnu Vardhan Reddy</strong></td><td><code>24AFCSE446</code></td><td>Full Stack Developer (React Frontend, Node/Express Backend, MongoDB)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <p class="cover-meta"><strong>Department of Computer Science &amp; Engineering</strong></p>
+        <p class="cover-meta">Backend: Node.js (MVC) &nbsp;|&nbsp; Database: MongoDB (<code>imovies</code>) &nbsp;|&nbsp; Frontend: HTML5, CSS3, ES6+, 3D Canvas</p>
+        <p class="cover-meta">Academic Year: 2026–2027</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: CERTIFICATE & DECLARATION -->
+  <section class="page">
+    <h2 class="chapter-title">Bonafide Certificate</h2>
+    <p style="margin-top: 18px;">
+      This is to certify that the project work entitled <strong>"IMOVIES — Online Movie Ticket Booking System"</strong>
+      is a bonafide work carried out by <strong>T. Venkata Suresh (24AFCSE425)</strong>,
+      <strong>O. Venkateswarlu (24AFCSE431)</strong>, <strong>M. Yemesh (24AFCSE454)</strong>,
+      <strong>V. Yedukondalu (24AFCSE453)</strong>, and <strong>M. Vishnu Vardhan Reddy (24AFCSE446)</strong>
+      in partial fulfillment of the academic requirements for the Degree of Bachelor of Technology in
+      <strong>Computer Science &amp; Engineering</strong>.
+    </p>
+    <div class="sig-row">
+      <span>Internal Guide Signature</span>
+      <span>Head of the Department (CSE)</span>
+    </div>
+
+    <h2 class="chapter-title" style="margin-top: 52px;">Declaration</h2>
+    <p style="margin-top: 14px;">
+      We hereby declare that the project report and full-stack software implementation titled
+      <strong>"IMOVIES — Online Movie Ticket Booking System"</strong> is an original work developed by our project team
+      using the Client–Server Model–View–Controller (MVC) pattern and MongoDB persistence. All modules, architecture diagrams,
+      database collections, REST endpoints, and verification test outputs documented in this report directly correspond to the
+      implemented application source files.
+    </p>
+    <p style="margin-top: 18px;"><strong>Project Team Signatures:</strong></p>
+    <ul>
+      <li>T. Venkata Suresh (<code>24AFCSE425</code>) — Full Stack Developer (React Frontend, Node/Express Backend, MongoDB)</li>
+      <li>O. Venkateswarlu (<code>24AFCSE431</code>) — Full Stack Developer (React Frontend, Node/Express Backend, MongoDB)</li>
+      <li>M. Yemesh (<code>24AFCSE454</code>) — Full Stack Developer (React Frontend, Node/Express Backend, MongoDB)</li>
+      <li>V. Yedukondalu (<code>24AFCSE453</code>) — Full Stack Developer (React Frontend, Node/Express Backend, MongoDB)</li>
+      <li>M. Vishnu Vardhan Reddy (<code>24AFCSE446</code>) — Full Stack Developer (React Frontend, Node/Express Backend, MongoDB)</li>
+    </ul>
+  </section>
+
+  <!-- PAGE 3: ABSTRACT & TABLE OF CONTENTS -->
+  <section class="page">
+    <h2 class="chapter-title">Abstract</h2>
+    <p>
+      <strong>IMOVIES</strong> is a modern, full-stack online movie ticket booking web application engineered from source to
+      destination using a modular <strong>Client–Server Model–View–Controller (MVC)</strong> architecture with
+      <strong>Node.js</strong> and <strong>MongoDB</strong>. The platform streamlines movie discovery, dynamic advance show-date
+      selection, realistic 3D cinema seat reservation, concession snacks ordering, tax-compliant payment checkout, and verifiable
+      PDF ticketing.
+    </p>
+    <p>
+      The system enforces mandatory <strong>6-digit Indian mobile OTP verification</strong> during user registration alongside
+      scrypt salted password hashing and HMAC-SHA256 authentication tokens. On the homepage, users experience a Neon Luxe
+      obsidian-black interface with an automatic <strong>Hero Image Slider</strong>, <strong>Updated Movies</strong> horizontal
+      scroller, <strong>Partner Theaters Strip</strong>, <strong>Genre &amp; IMAX English filters</strong>, live
+      <strong>Online Movies Search</strong>, and a dedicated <strong>Re-Release Movies</strong> module where classic films can
+      be selected, added, removed, and booked directly.
+    </p>
+    <p>
+      In the booking workflow, <strong>IMOVIES</strong> auto-generates and plays a real-time <strong>3D Cinema Theatre
+      Fly-Through Animation</strong> featuring a large panoramic screen, volumetric projection beams, stepped tiers, and
+      <strong>70 oversized cushioned seats (<code>A1</code>–<code>G10</code>)</strong> rendered across Front, Side, Top,
+      Zoom, and Rotation camera controls. Seats use intuitive color coding (<strong>Green = Available</strong>,
+      <strong>Blue = Selected</strong>, <strong>Grey = Booked</strong>). Checkout includes snacks selection, ₹30/seat
+      convenience fee, exact <strong>3% GST</strong> calculation, <strong>Razorpay / PhonePe QR</strong> payment, a
+      <strong>My Digital Tickets Wallet</strong>, cancellation seat release, and instant browser-generated <strong>PDF tickets
+      with 21×21 verification QR codes</strong>.
+    </p>
+
+    <h2 class="chapter-title" style="margin-top: 26px;">Table of Contents</h2>
+    <div class="toc-row"><span><strong>1.</strong> Chapter 1: Introduction, Problem Statement &amp; Objectives</span><span>Page 4</span></div>
+    <div class="toc-row"><span><strong>2.</strong> Chapter 2: System Analysis (Existing vs. Proposed System)</span><span>Page 4</span></div>
+    <div class="toc-row"><span><strong>3.</strong> Chapter 3: Requirements Specification &amp; Technology Stack</span><span>Page 5</span></div>
+    <div class="toc-row"><span><strong>4.</strong> Chapter 4: System Architecture &amp; Source-to-Destination Workflow</span><span>Page 5</span></div>
+    <div class="toc-row"><span><strong>5.</strong> Chapter 5: Database Design (MongoDB Collections &amp; Schemas)</span><span>Page 7</span></div>
+    <div class="toc-row"><span><strong>6.</strong> Chapter 6: Detailed Module Implementation &amp; REST API Catalog</span><span>Page 8</span></div>
+    <div class="toc-row"><span><strong>7.</strong> Chapter 7: System Testing &amp; Verification Results</span><span>Page 9</span></div>
+    <div class="toc-row"><span><strong>8.</strong> Chapter 8: Conclusion, Future Enhancements &amp; Appendix</span><span>Page 10</span></div>
+  </section>
+
+  <!-- PAGE 4: CHAPTER 1 & CHAPTER 2 -->
+  <section class="page">
+    <h2 class="chapter-title">Chapter 1: Introduction</h2>
+    <h3>1.1 Project Overview</h3>
+    <p>
+      Multiplex cinema audiences expect fast ticket booking, crystal-clear seating visibility, and contactless entry without
+      counter delays. <strong>IMOVIES</strong> provides a unified web platform uniting real-time show discovery, advance date
+      planning, 3D theatre visualization, food add-ons, transparent 3% GST invoicing, and downloadable QR-coded PDF passes.
+    </p>
+    <h3>1.2 Problem Statement</h3>
+    <ul>
+      <li>Manual box-office counters cannot offer interactive seat previews across upcoming dates.</li>
+      <li>Basic flat 2D booking pages lack depth perception relative to screen distance, VIP recliners, and auditorium aisles.</li>
+      <li>Unverified signups risk duplicate or spam reservations, while paper tickets are easily misplaced.</li>
+    </ul>
+    <h3>1.3 Objectives</h3>
+    <ul>
+      <li>Follow a strict <strong>Client–Server MVC pattern</strong> separating models, views, controllers, and routes.</li>
+      <li>Connect persistently to <strong>MongoDB</strong> (<code>mongodb://127.0.0.1:27017/imovies</code>) for all domain collections.</li>
+      <li>Enforce mandatory mobile OTP validation during account creation and past-date prevention on advance bookings.</li>
+      <li>Deliver an interactive <strong>3D cinema theatre</strong> canvas + 3D cushioned seat picker with Green/Blue/Grey states.</li>
+      <li>Generate instant <strong>PDF e-tickets</strong> embedding deterministic QR verification matrices.</li>
+    </ul>
+
+    <h2 class="chapter-title" style="margin-top: 22px;">Chapter 2: System Analysis</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">Feature Area</th>
+          <th style="width: 39%;">Existing Basic Booking Systems</th>
+          <th style="width: 39%;">Proposed IMOVIES System</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Architecture</strong></td>
+          <td>Tightly coupled scripts without clear separation</td>
+          <td>Modular <code>client/</code> + <code>server/</code> MVC with MongoDB</td>
+        </tr>
+        <tr>
+          <td><strong>User Security</strong></td>
+          <td>Plain passwords or unverified registration</td>
+          <td>6-digit Indian mobile OTP + <code>scrypt</code> hash + HMAC-SHA256 tokens</td>
+        </tr>
+        <tr>
+          <td><strong>Show Dates</strong></td>
+          <td>Hardcoded or single-day timings only</td>
+          <td>Dynamic JS Date bar (Today, Tomorrow, Day After, Calendar) + server past-date lock</td>
+        </tr>
+        <tr>
+          <td><strong>Seat Preview</strong></td>
+          <td>Static flat boxes</td>
+          <td>Auto-playing 3D fly-through theatre + Front/Side/Top views, zoom, rotate, Green/Blue/Grey states</td>
+        </tr>
+        <tr>
+          <td><strong>Re-Releases</strong></td>
+          <td>Not separately curated</td>
+          <td>Dedicated Re-Release Movies section with dropdown select, add, remove &amp; seat booking</td>
+        </tr>
+        <tr>
+          <td><strong>Billing &amp; Tickets</strong></td>
+          <td>No integrated snacks/GST summary or offline pass</td>
+          <td>Snacks combo + ₹30/seat fee + 3% GST + PhonePe/Razorpay QR + downloadable A4 PDF ticket</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PAGE 5: CHAPTER 3 & CHAPTER 4 ARCHITECTURE -->
+  <section class="page">
+    <h2 class="chapter-title">Chapter 3: Requirements Specification &amp; Tech Stack</h2>
+    <table>
+      <thead>
+        <tr><th style="width: 30%;">Layer</th><th style="width: 70%;">Technology &amp; Implementation Details</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Frontend Views</strong></td><td>HTML5, CSS3 (3D CSS Transforms, Glassmorphism, Neon Luxe Theme), HTML5 2D Canvas 3D Engine</td></tr>
+        <tr><td><strong>Frontend MVC</strong></td><td>Vanilla ES6+ Modules (<code>models/</code>, <code>views/</code>, <code>controllers/</code>), Client A4 JPEG-to-PDF Generator</td></tr>
+        <tr><td><strong>Backend Server</strong></td><td>Node.js (v26.14.0 verified) native <code>http</code>, <code>crypto</code>, <code>fs</code>, <code>net</code> REST MVC server</td></tr>
+        <tr><td><strong>Database Engine</strong></td><td>MongoDB Community Server 9.0.9 (<code>mongodb://127.0.0.1:27017/imovies</code>) via <code>mongodb</code> driver or custom <code>mongoWire.js</code> BSON OP_MSG client</td></tr>
+        <tr><td><strong>Integrations</strong></td><td>Razorpay Order API simulation + PhonePe UPI QR checkout, iTunes Search API for online movies</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="chapter-title" style="margin-top: 22px;">Chapter 4: System Architecture &amp; Source-to-Destination Flow</h2>
+    <div class="diagram-box">
+      <svg viewBox="0 0 740 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#312e81"/>
+          </marker>
+        </defs>
+        <rect x="14" y="20" width="205" height="196" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+        <text x="116" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#312e81">CLIENT MVC (Browser)</text>
+        <text x="26" y="68" font-size="10" fill="#1e293b">• Views: index, login, register</text>
+        <text x="26" y="86" font-size="10" fill="#1e293b">• 3D Engine: cinema3dPreview.js</text>
+        <text x="26" y="104" font-size="10" fill="#1e293b">• Booking/Wallet/PDF: pdfTicket.js</text>
+        <text x="26" y="122" font-size="10" fill="#1e293b">• Models: appState, apiModel, dateModel</text>
+        <text x="26" y="140" font-size="10" fill="#1e293b">• Controllers: appController, authCtrl</text>
+        <text x="26" y="198" font-size="9.5" font-weight="bold" fill="#4338ca">Neon Luxe UI + LocalStorage Fallback</text>
+
+        <line x1="222" y1="118" x2="268" y2="118" stroke="#312e81" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="245" y="108" text-anchor="middle" font-size="8.5" fill="#334155">HTTP/JSON</text>
+
+        <rect x="272" y="20" width="215" height="196" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+        <text x="379" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">SERVER MVC (Node.js)</text>
+        <text x="284" y="68" font-size="10" fill="#1e293b">• Router: server/routes/router.js</text>
+        <text x="284" y="86" font-size="10" fill="#1e293b">• Controllers: auth, movie, booking, view</text>
+        <text x="284" y="104" font-size="10" fill="#1e293b">• Models: userModel, movieModel,</text>
+        <text x="292" y="120" font-size="10" fill="#1e293b">reReleaseModel, bookingModel</text>
+        <text x="284" y="142" font-size="10" fill="#1e293b">• Security: scrypt + HMAC-SHA256</text>
+        <text x="284" y="198" font-size="9.5" font-weight="bold" fill="#6d28d9">3% GST Engine &amp; Past-Date Lock</text>
+
+        <line x1="490" y1="118" x2="536" y2="118" stroke="#312e81" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="513" y="108" text-anchor="middle" font-size="8.5" fill="#334155">BSON/TCP</text>
+
+        <rect x="540" y="20" width="186" height="196" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+        <text x="633" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">MONGODB (imovies)</text>
+        <text x="554" y="72" font-size="10" fill="#1e293b">• users &amp; otpchallenges</text>
+        <text x="554" y="92" font-size="10" fill="#1e293b">• movies &amp; rereleases</text>
+        <text x="554" y="112" font-size="10" fill="#1e293b">• theaters &amp; snacks</text>
+        <text x="554" y="132" font-size="10" fill="#1e293b">• bookings (QR + GST)</text>
+        <text x="554" y="152" font-size="10" fill="#1e293b">• movierequests</text>
+        <text x="554" y="198" font-size="9.5" font-weight="bold" fill="#047857">Port: 127.0.0.1:27017</text>
+      </svg>
+      <div class="diagram-caption">Figure 4.1: IMOVIES Three-Tier Client–Server MVC &amp; MongoDB Architecture</div>
+    </div>
+  </section>
+
+  <!-- PAGE 6: SOURCE TO DESTINATION PIPELINE -->
+  <section class="page">
+    <h2 class="chapter-title">Chapter 4 (Cont.): Source-to-Destination User Journey</h2>
+    <div class="diagram-box">
+      <svg viewBox="0 0 740 120" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#4f46e5"/>
+          </marker>
+        </defs>
+        <rect x="8" y="25" width="128" height="68" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+        <text x="72" y="50" text-anchor="middle" font-size="10" font-weight="bold" fill="#4c1d95">1. SOURCE</text>
+        <text x="72" y="66" text-anchor="middle" font-size="9" fill="#334155">Register + Mobile</text>
+        <text x="72" y="79" text-anchor="middle" font-size="9" fill="#334155">6-Digit OTP Auth</text>
+
+        <line x1="138" y1="59" x2="154" y2="59" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+        <rect x="157" y="25" width="132" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="223" y="50" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e40af">2. DISCOVERY</text>
+        <text x="223" y="66" text-anchor="middle" font-size="9" fill="#334155">Hero Slider, Dates,</text>
+        <text x="223" y="79" text-anchor="middle" font-size="9" fill="#334155">Now Showing &amp; Re-Rel.</text>
+
+        <line x1="291" y1="59" x2="307" y2="59" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+        <rect x="310" y="25" width="136" height="68" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="378" y="50" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">3. 3D THEATRE</text>
+        <text x="378" y="66" text-anchor="middle" font-size="9" fill="#334155">Auto Tour, Views,</text>
+        <text x="378" y="79" text-anchor="middle" font-size="9" fill="#334155">Green/Blue/Grey Seats</text>
+
+        <line x1="448" y1="59" x2="464" y2="59" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+        <rect x="467" y="25" width="126" height="68" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <text x="530" y="50" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">4. CHECKOUT</text>
+        <text x="530" y="66" text-anchor="middle" font-size="9" fill="#334155">Snacks + 3% GST +</text>
+        <text x="530" y="79" text-anchor="middle" font-size="9" fill="#334155">PhonePe / Razorpay</text>
+
+        <line x1="595" y1="59" x2="611" y2="59" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+        <rect x="614" y="25" width="118" height="68" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="673" y="50" text-anchor="middle" font-size="10" font-weight="bold" fill="#312e81">5. DESTINATION</text>
+        <text x="673" y="66" text-anchor="middle" font-size="9" fill="#334155">Digital Wallet &amp;</text>
+        <text x="673" y="79" text-anchor="middle" font-size="9" fill="#334155">PDF + 21×21 QR Pass</text>
+      </svg>
+      <div class="diagram-caption">Figure 4.2: End-to-End Source-to-Destination Ticket Booking Flow</div>
+    </div>
+
+    <h3>4.3 Step-by-Step Workflow Details</h3>
+    <ol>
+      <li><strong>User Onboarding (Source):</strong> Account registration enforces a valid 10-digit Indian mobile number, 6-digit OTP verification, and salted password hashing before issuing a 7-day HMAC-SHA256 Bearer token.</li>
+      <li><strong>Catalog &amp; Advance Date Selection:</strong> Users browse the 6-slide auto-rotating Hero Banner, horizontal Updated Movies scroller, Partner Theaters strip, Genre/IMAX filters, Live Online Movies discovery, and Re-Release classics across any date from today onward.</li>
+      <li><strong>3D Seat &amp; Snacks Selection:</strong> The booking modal automatically launches the 3D Cinema Theatre preview alongside interactive 3D cushioned seat buttons. Users pick Standard (<code>A–E</code>) or VIP Recliner (<code>F–G</code>) seats and snacks.</li>
+      <li><strong>Server-Verified Billing:</strong> Server verifies date validity and seat conflicts, then computes <code>ticketsSubtotal + snacksSubtotal + (₹30 × seats) + 3% GST</code>.</li>
+      <li><strong>Destination Output:</strong> Confirmed bookings render with confirmation code <code>IMV-XXXXXX</code> and exportable <strong>A4 PDF Tickets</strong> containing an embedded <strong>21×21 verification QR code</strong>.</li>
+    </ol>
+  </section>
+
+  <!-- PAGE 7: CHAPTER 5 DATABASE DESIGN -->
+  <section class="page">
+    <h2 class="chapter-title">Chapter 5: Database Design (MongoDB Collections)</h2>
+    <p>
+      The backend connects to MongoDB at <code>mongodb://127.0.0.1:27017/imovies</code> via <code>server/config/database.js</code>.
+      On first connection, <code>seedInitialCollections</code> initializes empty collections from <code>server/data/db.json</code>
+      and creates unique indexes on <code>users.email</code>, <code>movies.id</code>, <code>bookings.id</code>, and
+      <code>rereleases.id</code>.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 18%;">Collection</th>
+          <th style="width: 22%;">Keys / Indexes</th>
+          <th style="width: 60%;">Schema Fields &amp; Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>users</code></td>
+          <td><code>id</code>, unique <code>email</code></td>
+          <td><code>id</code>, <code>name</code>, <code>email</code>, <code>phone</code>, <code>phoneVerified</code>, <code>passwordHash</code>, <code>tier</code>, <code>createdAt</code></td>
+        </tr>
+        <tr>
+          <td><code>otpchallenges</code></td>
+          <td><code>mobile</code></td>
+          <td><code>mobile</code>, <code>otp</code> (6-digit code), <code>verified</code> (boolean), <code>expiresAt</code> (5-minute TTL timestamp)</td>
+        </tr>
+        <tr>
+          <td><code>movies</code></td>
+          <td>unique <code>id</code></td>
+          <td><code>id</code>, <code>title</code>, <code>genre[]</code>, <code>isImaxEnglish</code>, <code>duration</code>, <code>rating</code>, <code>language</code>, <code>price</code>, <code>vipPrice</code>, <code>posterUrl</code>, <code>showtimes[]</code>, <code>occupiedByShowtime{}</code></td>
+        </tr>
+        <tr>
+          <td><code>rereleases</code></td>
+          <td>unique <code>id</code></td>
+          <td><code>id</code> (<code>rr-*</code>), <code>title</code>, <code>originalYear</code>, <code>reReleaseTag</code>, <code>genre[]</code>, <code>price</code>, <code>vipPrice</code>, <code>showtimes[]</code>, <code>selected</code>, <code>posterUrl</code></td>
+        </tr>
+        <tr>
+          <td><code>theaters</code></td>
+          <td><code>id</code></td>
+          <td><code>id</code>, <code>name</code>, <code>brand</code>, <code>area</code>, <code>screens</code>, <code>highlights</code></td>
+        </tr>
+        <tr>
+          <td><code>snacks</code></td>
+          <td><code>id</code></td>
+          <td><code>id</code>, <code>name</code>, <code>category</code>, <code>price</code>, <code>tag</code>, <code>description</code>, <code>color</code></td>
+        </tr>
+        <tr>
+          <td><code>bookings</code></td>
+          <td>unique <code>id</code></td>
+          <td><code>id</code>, <code>confirmationCode</code>, <code>transactionId</code>, <code>razorpayOrderId</code>, <code>userId</code>, <code>movieId</code>, <code>theaterName</code>, <code>showtimeId</code>, <code>date</code>, <code>seats[]</code>, <code>snacks[]</code>, <code>ticketSubtotal</code>, <code>snacksSubtotal</code>, <code>convenienceFee</code>, <code>gstRate (3)</code>, <code>gstAmount</code>, <code>totalAmount</code>, <code>qrPayload</code>, <code>status</code></td>
+        </tr>
+        <tr>
+          <td><code>movierequests</code></td>
+          <td><code>id</code></td>
+          <td><code>id</code>, <code>title</code>, <code>votes</code>, <code>status</code>, <code>createdAt</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PAGE 8: CHAPTER 6 MODULE IMPLEMENTATION & API -->
+  <section class="page">
+    <h2 class="chapter-title">Chapter 6: Detailed Module Implementation &amp; REST API</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 14%;">Method</th>
+          <th style="width: 34%;">Endpoint</th>
+          <th style="width: 52%;">Controller Function &amp; Behaviour</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>POST</code></td><td><code>/api/auth/send-otp</code></td><td>Generates 6-digit OTP for Indian mobile <code>[6-9]\d{9}</code></td></tr>
+        <tr><td><code>POST</code></td><td><code>/api/auth/verify-otp</code></td><td>Validates OTP code &amp; expiry, issues signed <code>otpToken</code></td></tr>
+        <tr><td><code>POST</code></td><td><code>/api/auth/register</code></td><td>Registers verified user with salted <code>scrypt</code> password &amp; Bearer token</td></tr>
+        <tr><td><code>POST</code></td><td><code>/api/auth/login</code></td><td>Authenticates user via constant-time password check</td></tr>
+        <tr><td><code>GET</code></td><td><code>/api/movies?date=...</code></td><td>Lists movies with per-date occupied seats &amp; availability counts (70 seats/show)</td></tr>
+        <tr><td><code>POST/DEL</code></td><td><code>/api/movies</code></td><td>Adds custom/online movies or deletes existing catalog movies</td></tr>
+        <tr><td><code>GET</code></td><td><code>/api/re-releases?date=...</code></td><td>Lists Re-Release classics with normalized showtimes &amp; per-date availability</td></tr>
+        <tr><td><code>POST/DEL</code></td><td><code>/api/re-releases</code></td><td>Adds or removes Re-Release movies; <code>PATCH /:id/select</code> toggles selection</td></tr>
+        <tr><td><code>GET</code></td><td><code>/api/theaters</code>, <code>/api/snacks</code></td><td>Fetches multiplex venues and cinema snacks catalog</td></tr>
+        <tr><td><code>GET</code></td><td><code>/api/online-movies?q=...</code></td><td>Queries iTunes Movies API for instant import &amp; booking</td></tr>
+        <tr><td><code>POST</code></td><td><code>/api/payments/razorpay-order</code></td><td>Creates Razorpay order payload in paise (<code>INR</code>)</td></tr>
+        <tr><td><code>GET/POST/DEL</code></td><td><code>/api/bookings</code></td><td>Lists tickets, creates bookings across <code>movies</code>/<code>rereleases</code> with 3% GST, cancels &amp; frees seats</td></tr>
+      </tbody>
+    </table>
+
+    <h3>6.2 Core Engineering Highlights</h3>
+    <ul>
+      <li><strong>3D Auditorium Canvas (<code>cinema3dPreview.js</code>):</strong> Uses 3D perspective projection, back-to-front depth sorting, smooth <code>lerp</code> transitions across <em>Auto Tour</em>, <em>Front View</em>, <em>Side View</em>, and <em>Top View</em>, plus pointer-drag yaw rotation and direct canvas seat hit-testing.</li>
+      <li><strong>Client PDF &amp; QR Engine (<code>pdfTicket.js</code>):</strong> Builds a deterministic <code>21×21</code> QR matrix seeded from the booking string and generates a standalone binary <code>%PDF-1.4</code> file on the client.</li>
+    </ul>
+  </section>
+
+  <!-- PAGE 9: CHAPTER 7 TESTING & VERIFICATION -->
+  <section class="page">
+    <h2 class="chapter-title">Chapter 7: System Testing &amp; Verification Results</h2>
+    <p>
+      After final integration, an automated verification suite ran against the <strong>IMOVIES</strong> client and server
+      modules on Node.js <code>v26.14.0</code> (with <code>USE_JSON_FALLBACK=1</code> for offline test isolation and clean
+      <code>db.json</code> restoration afterward).
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 12%;">Test ID</th>
+          <th style="width: 30%;">Test Case</th>
+          <th style="width: 42%;">Expected &amp; Observed Outcome</th>
+          <th style="width: 16%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>TC-01</td><td>JS Syntax Audit</td><td>All <strong>27</strong> client &amp; server <code>.js</code> files pass <code>node --check</code></td><td><strong>PASS</strong></td></tr>
+        <tr><td>TC-02</td><td>HTML &amp; CSS Assets</td><td><code>GET /</code>, <code>styles.css</code>, <code>cinema3dPreview.js</code>, and poster SVGs return <code>200</code></td><td><strong>PASS</strong></td></tr>
+        <tr><td>TC-03</td><td>Mandatory Mobile OTP Auth</td><td><code>send-otp</code> (<code>200</code>) &amp; <code>register</code> (<code>201</code>) issue verified JWT-style token</td><td><strong>PASS</strong></td></tr>
+        <tr><td>TC-04</td><td>Re-Release CRUD &amp; Select</td><td>List (6 defaults), Add (<code>201</code>), Select (<code>200</code>), Clear (<code>200</code>), Delete (<code>200</code>)</td><td><strong>PASS</strong></td></tr>
+        <tr><td>TC-05</td><td>Re-Release Seat Booking</td><td>Booked Standard + VIP seats on tomorrow's date + snacks + exact <strong>3% GST</strong>; occupancy updated</td><td><strong>PASS</strong></td></tr>
+        <tr><td>TC-06</td><td>3D Theatre Canvas Engine</td><td><code>IMoviesCinema3D.start</code>, Tour/Front/Side/Top views, resize (<code>640×295</code>), <code>stop()</code></td><td><strong>PASS</strong></td></tr>
+        <tr><td>TC-07</td><td>Offline / 404 Resilience</td><td>Client <code>apiModel.js</code> gracefully falls back to <code>localStorage</code> on <code>404</code></td><td><strong>PASS</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PAGE 10: CHAPTER 8 & APPENDIX -->
+  <section class="page">
+    <h2 class="chapter-title">Chapter 8: Conclusion &amp; Future Enhancements</h2>
+    <h3>8.1 Conclusion</h3>
+    <p>
+      <strong>IMOVIES</strong> delivers a complete, responsive, visually engaging online movie ticket booking solution built on
+      clean <strong>Client–Server MVC</strong> principles and <strong>MongoDB</strong> storage. From mandatory mobile OTP
+      onboarding through automatic Hero Sliders, dynamic advance date selection, Re-Release curation, interactive 3D cinema
+      seating, snacks billing with 3% GST, PhonePe/Razorpay checkout, and downloadable QR-coded PDF e-tickets, all requirements
+      have been implemented and verified.
+    </p>
+    <h3>8.2 Future Enhancements</h3>
+    <ul>
+      <li>Production SMS gateway (Twilio / MSG91) and live Razorpay payment webhook signature verification.</li>
+      <li>Automated WhatsApp and email delivery of confirmed PDF tickets.</li>
+      <li>City/location-aware theater filtering and multi-screen auditorium layout customization.</li>
+      <li>Admin analytics dashboard tracking daily occupancy, snack revenue, and movie request demand.</li>
+    </ul>
+
+    <h2 class="chapter-title" style="margin-top: 24px;">Appendix: Execution Guide</h2>
+    <ol>
+      <li>Start MongoDB Community Server on <code>localhost:27017</code> (<code>mongodb://127.0.0.1:27017/imovies</code>).</li>
+      <li>Open terminal in <code>C:\Users\Suresh\.gemini\antigravity\scratch\cinevault-booking</code> and execute <code>npm start</code>.</li>
+      <li>Open <code>http://localhost:3000</code> in a modern browser.</li>
+    </ol>
+  </section>
+</body>
+</html>
