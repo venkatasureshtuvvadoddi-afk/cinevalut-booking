@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1">
+       <stop offset="0%" stop-color="#190404"/>
+       <stop offset="50%" stop-color="#991b1b"/>
+       <stop offset="100%" stop-color="#f97316"/>
+     </linearGradient>
+     <radialGradient id="ember" cx="50%" cy="42%" r="45%">
+       <stop offset="0%" stop-color="#fde047" stop-opacity="0.8"/>
+       <stop offset="60%" stop-color="#ef4444" stop-opacity="0.35"/>
+       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+     </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="45%" r="70%">
+      <stop offset="40%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.62"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#g)"/>
+     <circle cx="300" cy="370" r="260" fill="url(#ember)"/>
+     <path d="M70 900 L95 430 L135 430 L155 900 Z" fill="#2a0606"/>
+     <path d="M450 900 L475 400 L515 400 L535 900 Z" fill="#2a0606"/>
+     <path d="M250 900 L275 480 Q300 410 325 480 L350 900 Z" fill="#140303"/>
+     <circle cx="300" cy="415" r="34" fill="#140303"/>
+     <circle cx="180" cy="260" r="4" fill="#fde047"/>
+     <circle cx="420" cy="310" r="5" fill="#fdba74"/>
+     <circle cx="240" cy="190" r="3" fill="#fef08a"/>
+     <circle cx="360" cy="220" r="4" fill="#fb923c"/>
+     <path d="M0 740 Q300 680 600 750 L600 900 L0 900 Z" fill="#110202"/>
+  <rect width="600" height="900" fill="url(#vignette)"/>
+</svg>
